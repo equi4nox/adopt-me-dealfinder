@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DealFinder — Adopt Me trading research</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b30;--panel2:#19243d;--line:#293653;--text:#eef3ff;--muted:#9eacc9;--accent:#8b7cff;--green:#55d6a0;--red:#ff7d91;--amber:#f6c76b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2450 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#9b8cff,#55d6c3);display:grid;place-items:center;color:#10152b;font-weight:900;font-size:21px}
+h1{font-size:23px;margin:0;letter-spacing:-.5px}.sub{color:var(--muted);font-size:13px}.status{border:1px solid #6c5528;color:var(--amber);background:#342a173d;border-radius:99px;padding:7px 11px;font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab,button{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 15px;border-radius:11px;cursor:pointer;font:inherit}.tab.active,button.primary{background:var(--accent);border-color:var(--accent);color:white}.tab:hover,button:hover{filter:brightness(1.13)}
+.panel{background:linear-gradient(180deg,#17213a,#11192c);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 40px #0002}
+h2{font-size:18px;margin:0 0 5px}h3{font-size:15px;margin:0 0 10px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#0d1528;color:var(--text);padding:10px 11px;font:inherit;min-width:0}textarea{min-height:110px;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.notice{padding:12px 14px;border:1px solid #6c5528;background:#342a173d;border-radius:12px;color:#f5d99e;font-size:13px;margin:14px 0}
+.tablewrap{overflow:auto;margin-top:14px}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:12px;font-weight:600}td{font-size:13px}.pill{display:inline-block;border:1px solid var(--line);padding:3px 8px;border-radius:99px;font-size:11px;color:var(--muted)}.empty{text-align:center;padding:35px 12px;color:var(--muted)}
+.hidden{display:none!important}.petrow{display:flex;gap:8px;align-items:center;margin:8px 0}.petrow input{flex:1}.totals{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.total{flex:1;min-width:150px;padding:13px;background:#0d1528;border:1px solid var(--line);border-radius:12px}.total b{display:block;font-size:20px;margin-top:4px}
+footer{color:var(--muted);font-size:12px;margin-top:28px;text-align:center}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr}}@media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{padding:18px 12px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">D</div><div><h1>DealFinder</h1><div class="sub">Adopt Me trading research · Version 2.0</div></div></div><div class="status">No live feeds connected yet</div></header>
+<div class="notice"><b>Data integrity mode:</b> This version contains no invented pet prices or values. It only displays data you import. A source is marked as live only after an approved, working feed is connected.</div>
+<nav class="tabs"><button class="tab active" data-tab="deals">Best deals</button><button class="tab" data-tab="compare">Value comparison</button><button class="tab" data-tab="calc">Calculator</button><button class="tab" data-tab="data">Data sources</button></nav>
+<section id="deals" class="view">
+<div class="panel"><h2>Find a deal</h2><p class="muted">Search imported listings and compare a listing's USD price with community values.</p>
+<div class="grid">
+<div><label>Pet search</label><input id="search" placeholder="Search pet name…"></div>
+<div><label>Variant</label><select id="variant"><option value="">All variants</option><option>No Potion</option><option>Fly only</option><option>Ride only</option><option>Fly + Ride</option><option>Neon</option><option>Mega Neon</option></select></div>
+<div><label>Maximum price (USD)</label><input id="maxPrice" type="number" min="0" step=".01" placeholder="Any"></div>
+<div><label>Sort by</label><select id="sort"><option value="deal">Best deal (where comparable)</option><option value="expensive">Most expensive</option><option value="cheap">Cheapest</option><option value="sales">Most purchases</option><option value="demand">Highest demand</option></select></div>
+</div><div class="tablewrap"><table><thead><tr><th>Pet</th><th>Variant</th><th>StarPets price</th><th>Elvebredd</th><th>AMVGG</th><th>Purchases</th><th>Demand</th><th>Data status</th></tr></thead><tbody id="dealRows"></tbody></table><div id="dealEmpty" class="empty">No listing data imported yet. Open <b>Data sources</b> to import a data file.</div></div>
+</div></section>
+<section id="compare" class="view hidden"><div class="panel"><h2>Value comparison</h2><p class="muted">USD listing prices and community value scales are shown separately; they are not treated as interchangeable.</p>
+<div class="grid"><div><label>Search pet</label><input id="compareSearch" placeholder="Pet name…"></div><div><label>Variant</label><select id="compareVariant"><option value="">All variants</option><option>No Potion</option><option>Fly only</option><option>Ride only</option><option>Fly + Ride</option><option>Neon</option><option>Mega Neon</option></select></div></div>
+<div class="tablewrap"><table><thead><tr><th>Pet</th><th>Variant</th><th>StarPets (USD)</th><th>Elvebredd (community value)</th><th>AMVGG (community value)</th><th>Last checked</th></tr></thead><tbody id="compareRows"></tbody></table><div id="compareEmpty" class="empty">No comparison data available yet.</div></div></div></section>
+<section id="calc" class="view hidden"><div class="panel"><h2>Trade calculator</h2><p class="muted">Add multiple pets to each side. Each source is calculated independently using its own scale.</p>
+<div class="grid3"><div><h3>Your side</h3><div id="yourItems"></div><button onclick="addPet('yourItems')">+ Add pet</button></div><div><h3>Other trader</h3><div id="theirItems"></div><button onclick="addPet('theirItems')">+ Add pet</button></div><div><h3>Results</h3><label>Metric</label><select id="metric"><option value="elvebredd">Elvebredd community value</option><option value="amvgg">AMVGG community value</option><option value="price">StarPets USD (not a community value)</option></select><div id="calcResult" class="totals"></div></div></div>
+<div class="small" style="margin-top:12px">Only imported values are included. Missing values count as unavailable, not zero.</div></div></section>
+<section id="data" class="view hidden"><div class="panel"><h2>Data sources & import</h2><p class="muted">Import a JSON file containing observations from data sources you are authorized to use. You can also paste JSON below.</p>
+<div class="notice">Required fields: <code>pet</code>. Optional fields: <code>variant</code>, <code>starpetsUsd</code>, <code>elvebredd</code>, <code>amvgg</code>, <code>purchases</code>, <code>demand</code>, <code>lastChecked</code>, <code>sourceStatus</code>. Each community value stays in its own scale.</div>
+<label>Choose JSON file</label><input type="file" id="fileInput" accept=".json,application/json">
+<label style="margin-top:12px">Or paste JSON</label><textarea id="jsonInput" placeholder='[{"pet":"Example pet","variant":"No Potion","starpetsUsd":1.25,"elvebredd":100,"amvgg":95,"purchases":12,"demand":"High","lastChecked":"2026-12-08T00:00:00Z"}]'></textarea>
+<div class="actions"><button class="primary" id="importBtn">Import data</button><button id="templateBtn">Download JSON template</button><button id="exportBtn">Export current data</button><button id="clearBtn">Clear imported data</button></div>
+<div id="importMsg" class="small" style="margin-top:10px" aria-live="polite"></div>
+<h3 style="margin-top:22px">Current data status</h3><div id="sourceStatus" class="muted">No data imported.</div>
+</div></section>
+<footer>DealFinder is an independent fan-made research tool and is not affiliated with Roblox, Adopt Me, StarPets, Elvebredd or AMVGG. Verify listings and values at their original sources.</footer>
+</main>
+<script>
+const KEY='dealfinder_v2_data';
+let data=[];try{data=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(data))data=[]}catch(e){data=[]}
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(v){return Number.isFinite(Number(v))?'$'+Number(v).toFixed(2):'—'}
+function val(v){return v===null||v===undefined||v===''?'—':esc(v)}
+function stamp(v){if(!v)return'—';let d=new Date(v);return isNaN(d)?esc(v):d.toLocaleString()}
+function dealRows(){
+ let q=$('search').value.toLowerCase(),v=$('variant').value,m=Number($('maxPrice').value),sort=$('sort').value;
+ let rows=data.filter(x=>(String(x.pet).toLowerCase().includes(q))&&(!v||x.variant===v)&&(!Number.isFinite(m)||$('maxPrice').value===''||Number(x.starpetsUsd)<=m));
+ rows.sort((a,b)=>sort==='expensive'?(Number(b.starpetsUsd)||-1)-(Number(a.starpetsUsd)||-1):sort==='cheap'?(Number(a.starpetsUsd)||Infinity)-(Number(b.starpetsUsd)||Infinity):sort==='sales'?(Number(b.purchases)||0)-(Number(a.purchases)||0):sort==='demand'?(Number(b.demandScore)||0)-(Number(a.demandScore)||0):((Number(a.starpetsUsd)||Infinity)-(Number(b.starpetsUsd)||Infinity)));
+ $('dealRows').innerHTML=rows.map(x=>`<tr><td><b>${esc(x.pet)}</b></td><td>${val(x.variant||'No Potion')}</td><td>${money(x.starpetsUsd)}</td><td>${val(x.elvebredd)}</td><td>${val(x.amvgg)}</td><td>${val(x.purchases)}</td><td>${val(x.demand)}</td><td><span class="pill">${esc(x.sourceStatus||'Imported observation')}</span></td></tr>`).join('');
+ $('dealEmpty').classList.toggle('hidden',rows.length>0);
+}
+function compareRows(){let q=$('compareSearch').value.toLowerCase(),v=$('compareVariant').value;let rows=data.filter(x=>String(x.pet).toLowerCase().includes(q)&&(!v||x.variant===v));$('compareRows').innerHTML=rows.map(x=>`<tr><td><b>${esc(x.pet)}</b></td><td>${val(x.variant||'No Potion')}</td><td>${money(x.starpetsUsd)}</td><td>${val(x.elvebredd)}</td><td>${val(x.amvgg)}</td><td>${stamp(x.lastChecked)}</td></tr>`).join('');$('compareEmpty').classList.toggle('hidden',rows.length>0)}
+function renderStatus(){let counts={};data.forEach(x=>{let s=x.sourceStatus||'Imported observations';counts[s]=(counts[s]||0)+1});$('sourceStatus').innerHTML=data.length?`${data.length} pet/variant records imported. `+Object.entries(counts).map(([k,n])=>`${esc(k)}: ${n}`).join(' · '):'No data imported. No demo prices are being displayed.'}
+function render(){dealRows();compareRows();renderStatus();calc()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))}));
+['search','variant','maxPrice','sort','compareSearch','compareVariant'].forEach(id=>$(id).addEventListener('input',render));
+function addPet(id){let row=document.createElement('div');row.className='petrow';row.innerHTML='<input list="petNames" placeholder="Pet name"><input type="text" placeholder="Variant (optional)" style="max-width:125px"><button aria-label="Remove pet">×</button>';row.querySelector('button').onclick=()=>{row.remove();calc()};row.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));$(id).appendChild(row);let dl=document.getElementById('petNames');if(!dl){dl=document.createElement('datalist');dl.id='petNames';document.body.appendChild(dl)}dl.innerHTML=[...new Set(data.map(x=>x.pet))].map(n=>`<option value="${esc(n)}">`).join('')}
+function calc(){if(!$('calcResult'))return;let metric=$('metric').value,key=metric==='price'?'starpetsUsd':metric;let total=(id)=>[...$(id).querySelectorAll('.petrow')].reduce((sum,r)=>{let name=r.querySelectorAll('input')[0].value.trim().toLowerCase(),variant=r.querySelectorAll('input')[1].value.trim();let found=data.find(x=>String(x.pet).toLowerCase()===name&&(!variant||String(x.variant||'').toLowerCase()===variant.toLowerCase())&&x[key]!==undefined&&x[key]!==null);return sum+(found?Number(found[key])||0:0)},0);let a=total('yourItems'),b=total('theirItems'),diff=b-a;let fmt=metric==='price'?money:(n)=>Number(n).toLocaleString();$('calcResult').innerHTML=`<div class="total">Your side<b>${fmt(a)}</b></div><div class="total">Their side<b>${fmt(b)}</b></div><div class="total">Difference<b style="color:${diff>=0?'var(--green)':'var(--red)'}">${diff>=0?'+':''}${fmt(diff)}</b><span class="small">${diff>=0?'You receive more':'You give more'}</span></div>`}
+$('metric').addEventListener('change',calc);
+$('fileInput').addEventListener('change',async e=>{let f=e.target.files[0];if(f)$('jsonInput').value=await f.text()});
+$('importBtn').onclick=()=>{try{let parsed=JSON.parse($('jsonInput').value);if(!Array.isArray(parsed))throw Error('JSON must be an array of pet records.');if(parsed.some(x=>!x||typeof x.pet!=='string'||!x.pet.trim()))throw Error('Every record needs a pet name.');data=parsed;save();$('importMsg').textContent=`Imported ${data.length} records successfully.`}catch(e){$('importMsg').textContent='Import error: '+e.message}};
+$('templateBtn').onclick=()=>download('dealfinder-data-template.json',JSON.stringify([{pet:'Pet name',variant:'No Potion',starpetsUsd:null,elvebredd:null,amvgg:null,purchases:null,demand:'Unknown',demandScore:null,lastChecked:'',sourceStatus:'Manual observation'}],null,2));
+$('exportBtn').onclick=()=>download('dealfinder-data-export.json',JSON.stringify(data,null,2));
+$('clearBtn').onclick=()=>{if(confirm('Clear all imported data from this browser?')){data=[];save();$('importMsg').textContent='Imported data cleared.'}};
+function download(name,content){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type:'application/json'}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+addPet('yourItems');addPet('theirItems');render();
+</script></body></html>

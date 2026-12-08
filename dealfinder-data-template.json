@@ -1,0 +1,14 @@
+[
+  {
+    "pet": "Pet name",
+    "variant": "No Potion",
+    "starpetsUsd": null,
+    "elvebredd": null,
+    "amvgg": null,
+    "purchases": null,
+    "demand": "Unknown",
+    "demandScore": null,
+    "lastChecked": "",
+    "sourceStatus": "Manual observation"
+  }
+]
